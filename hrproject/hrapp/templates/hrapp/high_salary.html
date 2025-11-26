@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>High Salary Employees</title>
+</head>
+<body>
+
+<h2>Employees with Salary Greater Than 50,000</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Hired Date</th>
+        <th>Job Title</th>
+        <th>Salary</th>
+    </tr>
+
+    {% for emp in employees %}
+        <tr>
+            <td>{{ emp.name }}</td>
+            <td>{{ emp.email }}</td>
+            <td>{{ emp.phone }}</td>
+            <td>{{ emp.hired_date }}</td>
+            <td>{{ emp.job_title }}</td>
+            <td>{{ emp.salary }}</td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="6">No employees found</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<a href="{% url 'add_employee' %}">Back</a>
+
+</body>
+</html>

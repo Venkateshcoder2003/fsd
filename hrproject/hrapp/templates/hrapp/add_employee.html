@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+</head>
+<body>
+<h2>Add Employee Details</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save Employee</button>
+</form>
+
+<hr>
+
+<a href="{% url 'high_salary' %}">
+    <button>Show Employees With Salary > 50,000</button>
+</a>
+
+</body>
+</html>
