@@ -1,0 +1,21 @@
+<h2>Students Placed in Amazon</h2>
+
+<table border="1">
+    <tr>
+        <th>USN</th>
+        <th>Name</th>
+        <th>Company</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.usn }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.company }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No students placed in Amazon.</td>
+    </tr>
+    {% endfor %}
+</table>
