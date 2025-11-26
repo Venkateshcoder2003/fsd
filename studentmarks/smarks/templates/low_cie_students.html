@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Low CIE Students</title>
+</head>
+<body>
+    <h2>Students with CIE Marks less than 20</h2>
+    {% if students %}
+        <table border="1">
+            <tr>
+                <th>USN</th>
+                <th>Name</th>
+                <th>Subject Code</th>
+                <th>CIE Marks</th>
+            </tr>
+            {% for s in students %}
+            <tr>
+                <td>{{ s.usn }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.subject_code }}</td>
+                <td>{{ s.cie_marks }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No students with CIE < 20</p>
+    {% endif %}
+    <br>
+    <a href="{% url 'add_student' %}">Add Another Student</a>
+</body>
+</html>
